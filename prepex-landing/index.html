@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#06070D" />
+<title>Prepex — The execution layer for JEE aspirants</title>
+<meta name="description" content="Every JEE app helps you plan. Prepex helps you actually do it — every day, with clarity, consistency, and without breaking. Free at launch — August 2026." />
+<meta property="og:title" content="Prepex — Built for JEE aspirants" />
+<meta property="og:description" content="The execution layer your JEE prep is missing." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ===============================================================
+   PREPEX — Landin Framer-template inspired build
+   Dark navy + electric blue glow + cream/blue dual CTAs
+   =============================================================== */
+
+:root{
+  --bg: #06070D;
+  --bg-1: #0A0C18;
+  --bg-2: #11132A;
+  --surface: rgba(255,255,255,0.035);
+  --surface-2: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.14);
+  --text: #FFFFFF;
+  --text-2: rgba(255,255,255,0.62);
+  --text-3: rgba(255,255,255,0.40);
+  --blue: #2D5BFF;
+  --blue-2: #4470FF;
+  --blue-deep: #1A3FCC;
+  --blue-glow: rgba(45,91,255,0.55);
+  --blue-glow-soft: rgba(45,91,255,0.16);
+  --cream: #F5EFE5;
+  --cream-2: #E8E2D5;
+  --whatsapp: #25D366;
+  --radius: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --section-y: clamp(80px,11vw,150px);
+  --container: 1280px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter Tight', system-ui, -apple-system, Segoe UI, sans-serif;
+  font-feature-settings: 'ss01', 'cv11';
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+img{ max-width:100%; display:block; }
+::selection{ background: var(--blue); color: var(--text); }
+
+.container{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 5;
+}
+
+/* ===============================================================
+   AMBIENT BACKGROUND — the signature blue glow
+   =============================================================== */
+.bg-glow{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.bg-glow::before{
+  content:'';
+  position: absolute;
+  top: -300px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1400px;
+  height: 900px;
+  background: radial-gradient(ellipse at center, var(--blue-glow) 0%, rgba(45,91,255,0.25) 25%, transparent 65%);
+  filter: blur(60px);
+  opacity: 0.95;
+}
+.bg-glow::after{
+  content:'';
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse at center, rgba(70,120,255,0.5), transparent 70%);
+  filter: blur(40px);
+}
+
+.bg-noise{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.25;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+}
+
+/* moving glow that follows cursor */
+.cursor-glow{
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--blue-glow-soft), transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s var(--ease);
+  opacity: 0;
+}
+
+/* ===============================================================
+   TYPOGRAPHY
+   =============================================================== */
+.eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  background: rgba(20, 22, 40, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  backdrop-filter: blur(8px);
+}
+.eyebrow .pill{
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--blue);
+  color: var(--text);
+  border-radius: 100px;
+  line-height: 1;
+}
+.eyebrow.dot::before{
+  content:'';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+}
+.eyebrow.dot{ padding-left: 12px; }
+
+h1, h2, h3, h4 {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--text);
+}
+h1{ font-size: clamp(48px, 7.5vw, 96px); }
+h2{ font-size: clamp(36px, 5vw, 64px); }
+h3{ font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.02em; font-weight: 500; }
+p{ color: var(--text-2); }
+
+.lede{
+  font-size: clamp(16px, 1.4vw, 18px);
+  color: var(--text-2);
+  line-height: 1.5;
+  max-width: 540px;
+}
+
+.section-head{
+  text-align: center;
+  margin: 0 auto 72px;
+  max-width: 780px;
+}
+.section-head .eyebrow{ margin-bottom: 28px; }
+.section-head h2{ margin-bottom: 18px; }
+.section-head .lede{ margin: 0 auto; }
+
+/* ===============================================================
+   NAVIGATION — full-width, transparent, with logo|divider|links|cta
+   =============================================================== */
+.nav-wrap{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px 28px;
+  transition: padding 0.4s var(--ease), background 0.4s var(--ease), backdrop-filter 0.4s var(--ease);
+}
+.nav-wrap.scrolled{
+  padding: 10px 28px;
+  background: rgba(6, 7, 13, 0.75);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+}
+.nav{
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-brand{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.nav-brand-mark{
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 6px 18px var(--blue-glow);
+}
+.nav-divider{
+  width: 1px;
+  height: 24px;
+  background: var(--border-strong);
+}
+.nav-links{
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 0 auto;
+}
+.nav-links a{
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-2);
+  padding: 8px 16px;
+  border-radius: 100px;
+  transition: color 0.25s var(--ease), background 0.25s var(--ease);
+}
+.nav-links a:hover{ color: var(--text); background: rgba(255,255,255,0.04); }
+.nav-links a.active{ color: var(--text); }
+.nav-cta{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--blue);
+  color: var(--text);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.25s var(--ease);
+  box-shadow: 0 4px 14px var(--blue-glow);
+}
+.nav-cta:hover{ transform: translateY(-1px); background: var(--blue-2); box-shadow: 0 8px 22px var(--blue-glow); }
+.nav-burger{
+  display:none;
+  width:42px; height:42px;
+  border-radius:10px;
+  background: var(--surface);
+  border:1px solid var(--border);
+  position:relative;
+}
+.nav-burger span{
+  position:absolute; left:50%; top:50%;
+  width:18px; height:1.5px;
+  background: var(--text);
+  transform: translate(-50%,-50%);
+  transition: 0.3s var(--ease);
+}
+.nav-burger span:first-child{ transform: translate(-50%, calc(-50% - 5px)); }
+.nav-burger span:last-child{ transform: translate(-50%, calc(-50% + 5px)); }
+.nav-burger.open span:first-child{ transform: translate(-50%,-50%) rotate(45deg); }
+.nav-burger.open span:nth-child(2){ opacity:0; }
+.nav-burger.open span:last-child{ transform: translate(-50%,-50%) rotate(-45deg); }
+
+@media (max-width: 900px){
+  .nav-links{ display:none; }
+  .nav-burger{ display:block; }
+  .nav-divider{ display:none; }
+  .nav-cta{ padding: 8px 14px; font-size: 13px; }
+  .nav-links.open{
+    display:flex; flex-direction:column;
+    position:absolute; top:calc(100% + 12px); left:16px; right:16px;
+    padding:12px;
+    background: rgba(10,12,24,0.96);
+    backdrop-filter: blur(20px);
+    border:1px solid var(--border);
+    border-radius: 16px;
+    margin:0;
+  }
+  .nav-links.open a{ width:100%; padding:14px 16px; }
+}
+
+/* ===============================================================
+   BUTTONS — blue primary, cream secondary, dark tertiary
+   =============================================================== */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: all 0.3s var(--ease);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn-blue{
+  background: var(--blue);
+  color: var(--text);
+  box-shadow: 0 4px 14px var(--blue-glow), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.btn-blue:hover{
+  transform: translateY(-2px);
+  background: var(--blue-2);
+  box-shadow: 0 12px 32px var(--blue-glow), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-cream{
+  background: var(--cream);
+  color: #0A0C18;
+  font-weight: 500;
+}
+.btn-cream:hover{
+  transform: translateY(-2px);
+  background: var(--cream-2);
+  box-shadow: 0 8px 24px rgba(245,239,229,0.16);
+}
+.btn-ghost{
+  background: rgba(20,22,40,0.6);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover{
+  background: rgba(30,34,60,0.85);
+  border-color: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+.btn-arrow{
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  transition: transform 0.3s var(--ease);
+}
+.btn:hover .btn-arrow{ transform: translateX(4px); }
+
+/* shimmer effect on hover for blue */
+.btn-blue::before{
+  content:'';
+  position:absolute;
+  top:0; left:-100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transition: left 0.6s var(--ease);
+}
+.btn-blue:hover::before{ left: 100%; }
+
+/* ===============================================================
+   HERO
+   =============================================================== */
+.hero{
+  padding: 140px 0 100px;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.hero-grid{
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-content{ position: relative; z-index: 5; }
+.hero-content .eyebrow{ margin-bottom: 28px; }
+.hero h1{ margin-bottom: 28px; }
+.hero h1 .light{ font-weight: 300; color: rgba(255,255,255,0.75); }
+.hero .lede{ margin-bottom: 38px; max-width: 520px; }
+.hero-ctas{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.hero-meta{
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.hero-meta .avatars{
+  display: flex;
+}
+.hero-meta .avatar{
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+  margin-left: -8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600;
+}
+.hero-meta .avatar:first-child{ margin-left: 0; }
+.hero-meta strong{ color: var(--text); font-weight: 600; }
+
+/* ===============================================================
+   HERO VISUAL — phone mockup with blue glow
+   =============================================================== */
+.hero-visual{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+}
+.hero-visual::before{
+  content:'';
+  position:absolute;
+  inset: -10%;
+  background: radial-gradient(circle at center, var(--blue-glow), transparent 60%);
+  filter: blur(80px);
+  z-index: 0;
+}
+/* crosshair dots */
+.hero-visual::after{
+  content:'';
+  position:absolute;
+  top: 10%; left: -10%;
+  width: 60px; height: 60px;
+  background-image:
+    linear-gradient(currentColor 0 0),
+    linear-gradient(currentColor 0 0);
+  background-size: 1px 60px, 60px 1px;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  color: rgba(255,255,255,0.15);
+}
+
+.phone{
+  position: relative;
+  width: 320px;
+  background: linear-gradient(180deg, #16182C, #0A0C18);
+  border: 1px solid var(--border-strong);
+  border-radius: 38px;
+  padding: 22px 18px;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 0 80px var(--blue-glow-soft);
+  transform: rotateY(-8deg) rotateX(5deg);
+  transition: transform 0.8s var(--ease);
+  z-index: 2;
+}
+.phone:hover{ transform: rotateY(0) rotateX(0); }
+.phone-notch{
+  width: 80px; height: 22px;
+  background: var(--bg);
+  border-radius: 0 0 14px 14px;
+  margin: -22px auto 16px;
+}
+.phone-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 18px;
+  padding: 4px 6px 0;
+}
+.phone-head .live{
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.phone-head .live::before{
+  content:''; width:5px; height:5px; border-radius:50%;
+  background: var(--blue);
+  box-shadow: 0 0 8px var(--blue);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.phone-greet{
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.phone-sub{
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 20px;
+}
+.phone-task{
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  transition: all 0.3s var(--ease);
+}
+.phone-task:hover{
+  border-color: var(--blue);
+  background: rgba(45,91,255,0.06);
+}
+.phone-task-emoji{ font-size: 16px; }
+.phone-task-body{ flex: 1; line-height: 1.2; }
+.phone-task-time{ font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+/* play badge floating */
+.play-badge{
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 12px 32px var(--blue-glow);
+  color: var(--text);
+  z-index: 3;
+  animation: pulseBox 2.5s ease-in-out infinite;
+}
+.play-badge svg{ width: 28px; height: 28px; margin-left: 4px; }
+
+@keyframes pulse{
+  0%, 100%{ opacity:1; transform: scale(1); }
+  50%{ opacity:0.6; transform: scale(1.4); }
+}
+@keyframes pulseBox{
+  0%, 100%{ box-shadow: 0 12px 32px var(--blue-glow); }
+  50%{ box-shadow: 0 12px 50px rgba(45,91,255,0.85); }
+}
+
+@media (max-width: 980px){
+  .hero-grid{ grid-template-columns: 1fr; gap: 80px; }
+  .hero{ text-align: center; padding-top: 110px; }
+  .hero-content .eyebrow{ margin-left: auto; margin-right: auto; }
+  .hero .lede{ margin-left: auto; margin-right: auto; }
+  .hero-ctas{ justify-content: center; }
+  .hero-meta{ margin-left: auto; margin-right: auto; }
+  .hero-visual{ justify-content: center; }
+}
+@media (max-width: 640px){
+  .hero h1{ font-size: 44px; }
+  .phone{ width: 280px; transform: rotateY(-4deg) rotateX(3deg); }
+  .hero-ctas{ flex-direction: column; align-items: stretch; }
+  .hero-ctas .btn{ width: 100%; }
+}
+
+/* ===============================================================
+   MARQUEE — proof strip
+   =============================================================== */
+.marquee{
+  padding: 50px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  z-index: 5;
+  background: rgba(255,255,255,0.012);
+}
+.marquee-label{
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 22px;
+}
+.marquee-track{
+  display: flex;
+  gap: 60px;
+  width: max-content;
+  animation: scroll-x 38s linear infinite;
+}
+.marquee-item{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  white-space: nowrap;
+}
+.marquee-item .dot{ width:6px; height:6px; border-radius:50%; background: var(--blue); }
+@keyframes scroll-x{ to{ transform: translateX(-50%); } }
+
+/* ===============================================================
+   SECTION WRAPPER
+   =============================================================== */
+section.section{
+  padding: var(--section-y) 0;
+  position: relative;
+  z-index: 5;
+}
+section.section.dark{
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.4), transparent);
+}
+
+/* ===============================================================
+   STATS / REALITY
+   =============================================================== */
+.stats-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 50px;
+}
+.stat-card{
+  position: relative;
+  padding: 36px 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.4s var(--ease);
+}
+.stat-card::before{
+  content:'';
+  position:absolute;
+  top:-1px; right:-1px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle at top right, var(--blue-glow), transparent 60%);
+  opacity: 0.4;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.stat-card:hover{ border-color: var(--border-strong); transform: translateY(-3px); }
+.stat-card:hover::before{ opacity: 0.9; }
+.stat-num{
+  font-size: clamp(38px, 4.6vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+  line-height: 1;
+}
+.stat-num .suffix{
+  background: linear-gradient(135deg, var(--blue), var(--blue-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 0.65em;
+  margin-left: 4px;
+}
+.stat-label{
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+.stats-caption{
+  text-align: center;
+  font-size: clamp(20px, 2.4vw, 28px);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--text);
+  max-width: 760px;
+  margin: 60px auto 0;
+  font-weight: 400;
+}
+.stats-caption strong{
+  font-weight: 500;
+  background: linear-gradient(135deg, var(--blue), var(--blue-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (max-width: 820px){
+  .stats-grid{ grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat-card{ padding: 24px 20px; }
+}
+
+/* ===============================================================
+   VIDEO
+   =============================================================== */
+.video-wrap{
+  max-width: 1040px;
+  margin: 0 auto;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.video-wrap::before, .video-wrap::after{
+  content:'';
+  position: absolute;
+  width: 60%; height: 60%;
+  background: radial-gradient(circle, var(--blue-glow), transparent 70%);
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+}
+.video-wrap::before{ top:-20%; left:-20%; }
+.video-wrap::after{ bottom:-20%; right:-20%; }
+.video-frame{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-strong);
+  z-index: 2;
+}
+.video-frame iframe{
+  position: absolute;
+  inset: 0;
+  width:100%; height:100%;
+  border: 0;
+}
+
+/* ===============================================================
+   FEATURE PILLS — Landin Benefits row
+   =============================================================== */
+.feature-pills{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 56px;
+}
+.feature-pill{
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: all 0.3s var(--ease);
+  cursor: default;
+}
+.feature-pill:hover{
+  background: rgba(45,91,255,0.1);
+  border-color: var(--blue);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+.feature-pill.active{
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--text);
+}
+
+/* ===============================================================
+   PROBLEM CARDS — bento with PRO badges
+   =============================================================== */
+.problem-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.problem-card{
+  position: relative;
+  padding: 36px 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.4s var(--ease);
+}
+.problem-card::before{
+  content:'';
+  position: absolute;
+  top:-50%; right:-30%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--blue-glow-soft), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  pointer-events: none;
+}
+.problem-card:hover{
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+.problem-card:hover::before{ opacity: 1; }
+.problem-icon{
+  position: relative;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: rgba(45,91,255,0.12);
+  border: 1px solid rgba(45,91,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue-2);
+  margin-bottom: 22px;
+  z-index: 1;
+}
+.problem-badge{
+  position: absolute;
+  top: 28px; right: 28px;
+  padding: 4px 10px;
+  background: var(--blue);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  z-index: 1;
+}
+.problem-headline{
+  font-size: clamp(20px, 2.1vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+.problem-body{
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+}
+.problem-solution{
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--blue-2);
+  position: relative;
+  z-index: 1;
+}
+.problem-solution .arrow{ flex-shrink: 0; }
+@media (max-width: 820px){
+  .problem-grid{ grid-template-columns: 1fr; }
+  .problem-card{ padding: 28px 24px; }
+}
+
+/* ===============================================================
+   COMPARISON
+   =============================================================== */
+.comparison{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.comp-col{
+  padding: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+  position: relative;
+  overflow: hidden;
+}
+.comp-col.us{
+  border-color: rgba(45,91,255,0.35);
+  background: linear-gradient(180deg, rgba(45,91,255,0.06), rgba(45,91,255,0.01));
+}
+.comp-col.us::before{
+  content:'';
+  position: absolute;
+  top:-30%; right:-30%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--blue-glow), transparent 65%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.comp-head{
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+  position: relative;
+}
+.comp-col.us .comp-head{ color: var(--blue-2); }
+.comp-head::before{ content:''; width:6px; height:6px; border-radius:50%; background: currentColor; }
+.comp-list{
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+.comp-list li{
+  display: flex; gap: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.comp-list li::before{
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  margin-top: 1px;
+}
+.comp-col.them .comp-list li{ color: var(--text-2); }
+.comp-col.them .comp-list li::before{ content:'✕'; background: rgba(255,255,255,0.07); color: var(--text-3); }
+.comp-col.us .comp-list li::before{ content:'✓'; background: var(--blue); color: var(--text); }
+@media (max-width: 820px){
+  .comparison{ grid-template-columns: 1fr; }
+  .comp-col{ padding: 26px; }
+}
+
+/* ===============================================================
+   PROCESS — How We Work numbered steps
+   =============================================================== */
+.process{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.process-card{
+  position: relative;
+  padding: 40px 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.4s var(--ease);
+}
+.process-card::after{
+  content:'';
+  position: absolute;
+  bottom: -50%; right: -30%;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, var(--blue-glow-soft), transparent 65%);
+  opacity: 0.5;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.process-card:hover{ transform: translateY(-4px); border-color: var(--border-strong); }
+.process-card:hover::after{ opacity: 1; }
+.process-num{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  background: rgba(45,91,255,0.08);
+  border: 1px solid rgba(45,91,255,0.25);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--blue-2);
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+.process-title{
+  font-size: clamp(20px, 2.1vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+.process-body{
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 820px){
+  .process{ grid-template-columns: 1fr; }
+}
+
+/* ===============================================================
+   PREVIEW SCREENS
+   =============================================================== */
+.preview-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.preview-card{
+  position: relative;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.4s var(--ease);
+}
+.preview-card::before{
+  content:'';
+  position: absolute;
+  top: -40%; left: 50%;
+  transform: translateX(-50%);
+  width: 80%; height: 60%;
+  background: radial-gradient(ellipse, var(--blue-glow-soft), transparent 65%);
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.preview-card:hover{ transform: translateY(-6px); border-color: var(--border-strong); }
+.preview-card:hover::before{ opacity: 1; }
+.preview-screen{
+  background: linear-gradient(180deg, #16182C, #0A0C18);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 16px;
+  margin-bottom: 24px;
+  font-size: 12px;
+  min-height: 240px;
+  position: relative;
+  z-index: 1;
+}
+.preview-screen-head{
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.preview-screen-head::before{
+  content:''; width:5px; height:5px; border-radius:50%;
+  background: var(--blue);
+  box-shadow: 0 0 8px var(--blue);
+}
+.preview-greet{ font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+.preview-sub{ font-size: 12px; color: var(--text-2); margin-bottom: 16px; }
+.preview-task{
+  display: flex; justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.preview-task .time{ color: var(--text-3); font-variant-numeric: tabular-nums; }
+.preview-timer{
+  font-size: 38px; font-weight: 500;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue-2);
+  margin: 8px 0 4px;
+  line-height: 1;
+}
+.preview-path{ font-size: 11px; color: var(--text-2); margin-bottom: 16px; }
+.preview-check{ display: flex; gap: 8px; padding: 6px 0; font-size: 12px; }
+.preview-check .mark{ color: var(--blue-2); }
+.preview-check.todo{ color: var(--text-2); }
+.preview-check.todo .mark{ color: var(--text-3); }
+.preview-wins-num{ font-size: 46px; font-weight: 500; letter-spacing: -0.03em; color: var(--blue-2); line-height: 1; margin: 6px 0; }
+.preview-wins-label{ font-size: 10px; color: var(--text-3); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 14px; }
+.preview-wins-body{ font-size: 12px; color: var(--text-2); margin-bottom: 12px; line-height: 1.4; }
+.preview-wins-badge{ display: inline-block; padding: 4px 10px; background: var(--blue); color: var(--text); border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; }
+.preview-title{
+  font-size: 18px; font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+.preview-desc{
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.55;
+  position: relative; z-index: 1;
+}
+@media (max-width: 980px){
+  .preview-grid{ grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+}
+
+/* ===============================================================
+   PERSONAS
+   =============================================================== */
+.personas{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.persona-card{
+  position: relative;
+  padding: 36px 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.4s var(--ease);
+}
+.persona-card::before{
+  content:'';
+  position: absolute;
+  top:-40%; right:-30%;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, var(--blue-glow-soft), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.persona-card:hover{ transform: translateY(-4px); border-color: var(--border-strong); }
+.persona-card:hover::before{ opacity: 1; }
+.persona-tag{
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+  font-weight: 600;
+  padding: 6px 12px;
+  background: rgba(45,91,255,0.1);
+  border: 1px solid rgba(45,91,255,0.22);
+  border-radius: 100px;
+  margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.persona-title{
+  font-size: clamp(20px, 2.1vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 18px;
+  position: relative; z-index: 1;
+}
+.persona-quote{
+  font-size: 15px;
+  color: var(--text-2);
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+  line-height: 1.55;
+  position: relative; z-index: 1;
+  font-style: italic;
+}
+.persona-quote::before{ content:'"'; color: var(--blue-2); margin-right: 4px; }
+.persona-quote::after{ content:'"'; color: var(--blue-2); margin-left: 4px; }
+.persona-solve{ font-size: 13px; color: var(--text); line-height: 1.55; position: relative; z-index: 1; }
+.persona-solve strong{
+  color: var(--blue-2);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@media (max-width: 980px){ .personas{ grid-template-columns: 1fr; } }
+
+/* ===============================================================
+   TIMELINE
+   =============================================================== */
+.timeline-wrap{
+  max-width: 820px;
+  margin: 0 auto;
+}
+.timeline-countdown{
+  text-align: center;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+.timeline-countdown .num{
+  background: linear-gradient(135deg, var(--blue), var(--blue-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.timeline-sub{
+  text-align: center;
+  color: var(--text-2);
+  margin-bottom: 60px;
+  font-size: 15px;
+}
+.timeline{
+  position: relative;
+  display: flex; flex-direction: column;
+}
+.timeline::before{
+  content:'';
+  position: absolute;
+  left: 20px;
+  top: 16px; bottom: 16px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--blue) 0%, var(--blue-2) 25%, var(--border) 35%, var(--border) 100%);
+}
+.timeline-item{
+  display: flex;
+  gap: 24px;
+  padding: 20px 0;
+  position: relative;
+}
+.timeline-marker{
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  position: relative; z-index: 2;
+  transition: all 0.3s var(--ease);
+}
+.timeline-item.done .timeline-marker{
+  background: var(--blue); border-color: var(--blue); color: var(--text);
+  box-shadow: 0 0 0 4px rgba(45,91,255,0.18);
+}
+.timeline-item.now .timeline-marker{
+  background: rgba(45,91,255,0.18);
+  border-color: var(--blue);
+  color: var(--blue-2);
+  box-shadow: 0 0 0 4px rgba(45,91,255,0.18);
+  animation: pulseBox 2s ease-in-out infinite;
+}
+.timeline-content{ flex: 1; padding-top: 6px; }
+.timeline-tag{
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.timeline-item.done .timeline-tag, .timeline-item.now .timeline-tag{ color: var(--blue-2); }
+.timeline-title{ font-size: 17px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 6px; color: var(--text); }
+.timeline-desc{ color: var(--text-2); font-size: 14px; line-height: 1.55; }
+
+.progress-block{
+  margin-top: 56px;
+  padding: 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.progress-block::before{
+  content:'';
+  position: absolute;
+  top:0; right:0;
+  width: 300px; height: 200px;
+  background: radial-gradient(circle, var(--blue-glow-soft), transparent 65%);
+  pointer-events: none;
+}
+.progress-stat{ font-size: 16px; margin-bottom: 18px; position: relative; }
+.progress-stat .joined{
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--blue), var(--blue-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.progress-stat .goal{ color: var(--text-2); font-size: 14px; }
+.progress-bar{
+  width: 100%; height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill{
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--blue-2));
+  border-radius: 100px;
+  transition: width 1.6s var(--ease);
+  box-shadow: 0 0 16px var(--blue-glow);
+}
+
+/* ===============================================================
+   COMMUNITY
+   =============================================================== */
+.community-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.mentor-card{
+  position: relative;
+  padding: 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  overflow: hidden;
+  transition: all 0.3s var(--ease);
+}
+.mentor-card::before{
+  content:'';
+  position: absolute;
+  top:-30%; right:-20%;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, var(--blue-glow-soft), transparent 70%);
+  pointer-events: none;
+  opacity: 0.7;
+}
+.mentor-card:hover{ border-color: var(--border-strong); transform: translateY(-3px); }
+.mentor-avatar{
+  flex-shrink: 0;
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+  color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px var(--blue-glow);
+  position: relative; z-index: 1;
+}
+.mentor-body{ flex: 1; position: relative; z-index: 1; }
+.mentor-name{ font-size: 18px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 2px; }
+.mentor-bg{ font-size: 13px; color: var(--blue-2); margin-bottom: 4px; font-weight: 600; }
+.mentor-role{ font-size: 11px; color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+.mentor-desc{ font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+.benefit-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+.benefit-card{
+  position: relative;
+  padding: 28px 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.3s var(--ease);
+}
+.benefit-card::before{
+  content:'';
+  position: absolute;
+  bottom:-30%; right:-20%;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, var(--blue-glow-soft), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.benefit-card:hover{ border-color: var(--border-strong); }
+.benefit-card:hover::before{ opacity: 1; }
+.benefit-icon{
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: rgba(45,91,255,0.1);
+  border: 1px solid rgba(45,91,255,0.22);
+  color: var(--blue-2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  position: relative; z-index: 1;
+}
+.benefit-title{ font-size: 16px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; position: relative; z-index: 1; }
+.benefit-desc{ font-size: 13px; color: var(--text-2); line-height: 1.6; position: relative; z-index: 1; }
+
+.whatsapp-cta{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 26px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  transition: all 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(37,211,102,0.25);
+}
+.whatsapp-cta::before{
+  content:'';
+  position: absolute;
+  top:0; left:-100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transition: left 0.6s var(--ease);
+}
+.whatsapp-cta:hover{ transform: translateY(-2px); box-shadow: 0 16px 44px rgba(37,211,102,0.4); }
+.whatsapp-cta:hover::before{ left: 100%; }
+.whatsapp-cta-icon{
+  flex-shrink: 0;
+  width: 50px; height: 50px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+}
+.whatsapp-cta-content{ flex: 1; position: relative; z-index: 1; }
+.whatsapp-cta-title{ font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+.whatsapp-cta-sub{ font-size: 13px; opacity: 0.9; }
+.whatsapp-cta-arrow{ font-size: 22px; position: relative; z-index: 1; transition: transform 0.3s var(--ease); }
+.whatsapp-cta:hover .whatsapp-cta-arrow{ transform: translateX(4px); }
+
+@media (max-width: 820px){
+  .community-grid, .benefit-grid{ grid-template-columns: 1fr; }
+}
+
+/* ===============================================================
+   STORY / FOUNDER
+   =============================================================== */
+.story{
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 56px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.story::before{
+  content:'';
+  position: absolute;
+  top:-30%; left: 50%;
+  transform: translateX(-50%);
+  width: 80%; height: 60%;
+  background: radial-gradient(ellipse, var(--blue-glow-soft), transparent 65%);
+  pointer-events: none;
+}
+.story-greet{
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  line-height: 1.15;
+  position: relative; z-index: 1;
+}
+.story-greet .accent{
+  background: linear-gradient(135deg, var(--blue), var(--blue-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.story p{
+  font-size: 16px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 18px;
+  position: relative; z-index: 1;
+}
+.story p strong{ color: var(--text); font-weight: 500; }
+.story-credit{
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+.story-credit-avatar{
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+  color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 4px 14px var(--blue-glow);
+}
+.story-credit-name{ font-weight: 500; font-size: 16px; }
+.story-credit-role{ font-size: 13px; color: var(--text-2); }
+
+@media (max-width: 820px){
+  .story{ padding: 36px 28px; }
+}
+
+/* ===============================================================
+   FAQ ACCORDION
+   =============================================================== */
+.faq{
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex; flex-direction: column;
+  gap: 12px;
+}
+.faq-item{
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all 0.3s var(--ease);
+}
+.faq-item:hover{ border-color: var(--border-strong); }
+.faq-item.open{ border-color: rgba(45,91,255,0.35); background: linear-gradient(180deg, rgba(45,91,255,0.05), rgba(255,255,255,0.012)); }
+.faq-q{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+}
+.faq-q-icon{
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  font-weight: 300;
+  transition: all 0.35s var(--ease);
+  line-height: 1;
+}
+.faq-item.open .faq-q-icon{
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--text);
+  transform: rotate(45deg);
+  box-shadow: 0 4px 12px var(--blue-glow);
+}
+.faq-a{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease), padding 0.4s var(--ease);
+  padding: 0 28px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.faq-item.open .faq-a{ max-height: 500px; padding: 0 28px 22px; }
+
+/* ===============================================================
+   FINAL CTA
+   =============================================================== */
+.final-cta{
+  padding: var(--section-y) 0;
+  position: relative;
+  z-index: 5;
+}
+.final-cta-card{
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 48px;
+  background: linear-gradient(180deg, rgba(45,91,255,0.06), rgba(255,255,255,0.01));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  overflow: hidden;
+}
+.final-cta-card::before{
+  content:'';
+  position: absolute;
+  top:-100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, var(--blue-glow), transparent 65%);
+  pointer-events: none;
+}
+.final-cta-card .eyebrow{ margin-bottom: 24px; position: relative; }
+.final-cta-card h2{ margin-bottom: 20px; position: relative; }
+.final-cta-card .lede{ margin: 0 auto 32px; position: relative; }
+
+.tally-wrap{
+  margin: 32px auto 24px;
+  max-width: 480px;
+  text-align: left;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  position: relative;
+}
+.tally-wrap iframe{
+  width: 100%;
+  border: 0;
+  display: block;
+  border-radius: 10px;
+}
+
+@media (max-width: 720px){
+  .final-cta-card{ padding: 48px 28px; }
+}
+
+/* ===============================================================
+   FOOTER
+   =============================================================== */
+.footer{
+  padding: 56px 0 36px;
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 5;
+  margin-top: 50px;
+}
+.footer-grid{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+.footer-brand{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.footer-tag{
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+.footer-socials{ display: flex; gap: 10px; align-items: center; }
+.footer-social{
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-2);
+  transition: all 0.25s var(--ease);
+}
+.footer-social:hover{
+  background: var(--blue);
+  color: var(--text);
+  border-color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--blue-glow);
+}
+.footer-bottom{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-3);
+}
+.footer-links{ display: flex; gap: 20px; }
+.footer-links a:hover{ color: var(--text); }
+
+/* ===============================================================
+   SCROLL REVEAL
+   =============================================================== */
+.reveal{
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+}
+.reveal.in{
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.reveal-stagger > *{
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), filter 0.7s var(--ease);
+}
+.reveal-stagger.in > *{
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.reveal-stagger.in > *:nth-child(1){ transition-delay: 0.05s; }
+.reveal-stagger.in > *:nth-child(2){ transition-delay: 0.12s; }
+.reveal-stagger.in > *:nth-child(3){ transition-delay: 0.19s; }
+.reveal-stagger.in > *:nth-child(4){ transition-delay: 0.26s; }
+.reveal-stagger.in > *:nth-child(5){ transition-delay: 0.33s; }
+.reveal-stagger.in > *:nth-child(6){ transition-delay: 0.40s; }
+.reveal-stagger.in > *:nth-child(7){ transition-delay: 0.47s; }
+.reveal-stagger.in > *:nth-child(8){ transition-delay: 0.54s; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal, .reveal-stagger > *{ opacity:1; transform:none; filter:none; }
+}
+</style>
+</head>
+<body>
+
+<a href="#hero" style="position:absolute;left:-9999px;top:0;">Skip to content</a>
+
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+<div class="nav-wrap" id="navWrap">
+  <nav class="nav">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-brand-mark">P</span>
+      <span>prepex</span>
+    </a>
+    <span class="nav-divider"></span>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero" class="active">Home</a>
+      <a href="#process">How it works</a>
+      <a href="#preview">Preview</a>
+      <a href="#community">Community</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow reveal">
+          <span class="pill">NEW</span>
+          Built for JEE aspirants
+        </span>
+        <h1 class="reveal">
+          The execution layer
+          <span class="light">your JEE prep is missing.</span>
+        </h1>
+        <p class="lede reveal">
+          Every JEE app helps you plan. Prepex helps you actually <em>do it</em> — every day, with clarity, consistency, and without breaking.
+        </p>
+        <div class="hero-ctas reveal">
+          <a href="#waitlist" class="btn btn-cream">Join the Waitlist</a>
+          <a href="#video" class="btn btn-ghost">Watch 60s Explainer <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="hero-meta reveal">
+          <div class="avatars">
+            <div class="avatar">A</div>
+            <div class="avatar">S</div>
+            <div class="avatar">R</div>
+            <div class="avatar">+</div>
+          </div>
+          <span><strong>100</strong> JEE aspirants already on the waitlist</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="phone" id="heroPhone">
+          <div class="phone-notch"></div>
+          <div class="phone-head">
+            <span>PREPEX · TODAY</span>
+            <span class="live">LIVE</span>
+          </div>
+          <div class="phone-greet">Good morning, Arjun.</div>
+          <div class="phone-sub">127 days to JEE Mains. Here's your plan.</div>
+          <div class="phone-task"><span class="phone-task-emoji">⚛️</span><div class="phone-task-body">Physics · Newton's Laws</div><div class="phone-task-time">30m</div></div>
+          <div class="phone-task"><span class="phone-task-emoji">🧪</span><div class="phone-task-body">Chemistry · Electrochem</div><div class="phone-task-time">60m</div></div>
+          <div class="phone-task"><span class="phone-task-emoji">📐</span><div class="phone-task-body">Maths · Calculus practice</div><div class="phone-task-time">45m</div></div>
+          <div class="phone-task"><span class="phone-task-emoji">🔁</span><div class="phone-task-body">Revision · Thermodynamics</div><div class="phone-task-time">20m</div></div>
+          <div class="phone-task"><span class="phone-task-emoji">✦</span><div class="phone-task-body">Self-quiz check</div><div class="phone-task-time">10m</div></div>
+        </div>
+        <a href="#video" class="play-badge" aria-label="Watch explainer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-label">Built in public · for JEE 2026 aspirants</div>
+  <div class="marquee-track">
+    <span class="marquee-item">Free at launch <span class="dot"></span></span>
+    <span class="marquee-item">Adaptive daily plans <span class="dot"></span></span>
+    <span class="marquee-item">Bad Day Protocol <span class="dot"></span></span>
+    <span class="marquee-item">Accountability partner <span class="dot"></span></span>
+    <span class="marquee-item">Spaced revision <span class="dot"></span></span>
+    <span class="marquee-item">Mistake Notebook <span class="dot"></span></span>
+    <span class="marquee-item">Focus Mode <span class="dot"></span></span>
+    <span class="marquee-item">Friday Win Journal <span class="dot"></span></span>
+    <span class="marquee-item">Free at launch <span class="dot"></span></span>
+    <span class="marquee-item">Adaptive daily plans <span class="dot"></span></span>
+    <span class="marquee-item">Bad Day Protocol <span class="dot"></span></span>
+    <span class="marquee-item">Accountability partner <span class="dot"></span></span>
+    <span class="marquee-item">Spaced revision <span class="dot"></span></span>
+    <span class="marquee-item">Mistake Notebook <span class="dot"></span></span>
+    <span class="marquee-item">Focus Mode <span class="dot"></span></span>
+    <span class="marquee-item">Friday Win Journal <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- REALITY / STATS -->
+<section class="section" id="reality">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">The Reality</span>
+      <h2>The hardest exam in the world.<br/><span style="color: rgba(255,255,255,0.55);">The loneliest journey too.</span></h2>
+    </div>
+    <div class="stats-grid reveal-stagger">
+      <div class="stat-card">
+        <div class="stat-num" data-count="14" data-suffix="L+">0<span class="suffix">L+</span></div>
+        <div class="stat-label">JEE Mains aspirants every year</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-count="2.5" data-suffix="L">0<span class="suffix">L</span></div>
+        <div class="stat-label">Qualify for JEE Advanced</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-count="16" data-suffix="K">0<span class="suffix">K</span></div>
+        <div class="stat-label">Make it to an IIT through JEE Advanced</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-count="40" data-suffix="%">0<span class="suffix">%</span></div>
+        <div class="stat-label">Quit or switch within 6 months of starting</div>
+      </div>
+    </div>
+    <p class="stats-caption reveal">
+      Most don't lose because they aren't smart. They lose because <strong>nothing held them when execution broke down.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="section" id="video">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">In 60 Seconds</span>
+      <h2>See Prepex in 60 seconds.</h2>
+      <p class="lede">What it is. What it does. Why it solves the problems above.</p>
+    </div>
+    <div class="video-wrap reveal">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/W66wfJ87iUg?rel=0&modestbranding=1"
+          title="Prepex — explained"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS / FEATURES -->
+<section class="section dark" id="problems">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">The Four Problems</span>
+      <h2>Sound familiar?</h2>
+      <p class="lede">Four problems every JEE aspirant has. Four problems Prepex solves.</p>
+    </div>
+
+    <!-- feature pills row -->
+    <div class="feature-pills reveal">
+      <span class="feature-pill active">All</span>
+      <span class="feature-pill">Planning</span>
+      <span class="feature-pill">Memory</span>
+      <span class="feature-pill">Isolation</span>
+      <span class="feature-pill">Burnout</span>
+      <span class="feature-pill">Mocks</span>
+      <span class="feature-pill">Revision</span>
+      <span class="feature-pill">Focus</span>
+    </div>
+
+    <div class="problem-grid reveal-stagger">
+      <article class="problem-card">
+        <span class="problem-badge">PRO</span>
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </div>
+        <h3 class="problem-headline">You don't know what to study today.</h3>
+        <p class="problem-body">Coaching gives you syllabus. YouTube gives you lectures. Nobody tells you what specifically to do in the next 60 minutes. Decision fatigue eats your willpower before you even open a book.</p>
+        <div class="problem-solution"><span class="arrow">→</span><span>AI plans your day from your weakness, energy, and exam timeline.</span></div>
+      </article>
+      <article class="problem-card">
+        <span class="problem-badge">PRO</span>
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+        <h3 class="problem-headline">You forget what you studied last month.</h3>
+        <p class="problem-body">You finished Thermodynamics in October. You attempt a mock in November. You can't recall the formulas. Every JEE aspirant is fighting memory decay alone, without a system.</p>
+        <div class="problem-solution"><span class="arrow">→</span><span>Spaced revision auto-scheduled at Day 1, 3, 7, 14, 30. You'll never forget.</span></div>
+      </article>
+      <article class="problem-card">
+        <span class="problem-badge">NEW</span>
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </div>
+        <h3 class="problem-headline">You feel alone in your prep.</h3>
+        <p class="problem-body">Your friends don't get JEE pressure. Your parents push without understanding. You scroll JEE forums looking for a study buddy. Most days, nobody knows what you're going through.</p>
+        <div class="problem-solution"><span class="arrow">→</span><span>One real accountability partner. Matched by algorithm. Anti-isolation by design.</span></div>
+      </article>
+      <article class="problem-card">
+        <span class="problem-badge">PRO</span>
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3 class="problem-headline">You burn out, then quit, then start over.</h3>
+        <p class="problem-body">You go all-in for 3 weeks. You crash for a week. Now you're behind and guilty. Every existing app punishes the gap. None help you come back gently.</p>
+        <div class="problem-solution"><span class="arrow">→</span><span>Burnout detection plus Bad Day Protocol. The system that catches you.</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">The Difference</span>
+      <h2>Why Prepex is different.</h2>
+      <p class="lede">Most JEE apps sell content. Prepex sells execution. Everything below follows from that one decision.</p>
+    </div>
+    <div class="comparison reveal">
+      <div class="comp-col them">
+        <div class="comp-head">Most JEE apps</div>
+        <ul class="comp-list">
+          <li>Static syllabus you check off</li>
+          <li>One-size-fits-all study schedule</li>
+          <li>Punishes when you miss a day</li>
+          <li>5,000 mock questions — but alone</li>
+          <li>Streaks that shame on bad days</li>
+          <li>Same plan for every student</li>
+          <li>Built to monetize parents' anxiety</li>
+          <li>Treats you like an exam machine</li>
+        </ul>
+      </div>
+      <div class="comp-col us">
+        <div class="comp-head">Prepex</div>
+        <ul class="comp-list">
+          <li>Plan adapts to yesterday's execution</li>
+          <li>Built from your weak chapters and energy</li>
+          <li>Catches you with the Bad Day Protocol</li>
+          <li>One real accountability partner</li>
+          <li>Quiet wins that compound over months</li>
+          <li>Different plan every single morning</li>
+          <li>Free at launch. Always free for students.</li>
+          <li>Treats you like a 17-year-old human</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section dark" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">How It Works</span>
+      <h2>The daily loop.</h2>
+      <p class="lede">Three steps. Every day. That's the entire system.</p>
+    </div>
+    <div class="process reveal-stagger">
+      <article class="process-card">
+        <div class="process-num">01</div>
+        <h3 class="process-title">Check in. 30 seconds.</h3>
+        <p class="process-body">Every morning, one question: how are you feeling? Five emoji options. Drained? Plan gets lighter. Energized? Full plan. Honest mornings, honest plans.</p>
+      </article>
+      <article class="process-card">
+        <div class="process-num">02</div>
+        <h3 class="process-title">Execute your plan.</h3>
+        <p class="process-body">Six tasks, balanced across Physics, Chemistry, Maths. Each one timed in Focus Mode. Practice questions linked to weak areas. Backlog auto-redistributes if you miss.</p>
+      </article>
+      <article class="process-card">
+        <div class="process-num">03</div>
+        <h3 class="process-title">Improve week by week.</h3>
+        <p class="process-body">Spaced revision built in. Mistake Notebook auto-fills. Friday Win Journal celebrates progress. Sunday parent update keeps family informed without surveillance.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PREVIEW -->
+<section class="section" id="preview">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Preview</span>
+      <h2>Built for clarity. Designed to feel calm.</h2>
+      <p class="lede">Not another anxiety machine. Three of the screens you'll live in.</p>
+    </div>
+    <div class="preview-grid reveal-stagger">
+
+      <article class="preview-card">
+        <div class="preview-screen">
+          <div class="preview-screen-head">Prepex · Today</div>
+          <div class="preview-greet">Good morning, Arjun.</div>
+          <div class="preview-sub">127 days to JEE Mains.</div>
+          <div class="preview-task"><span>⚛️ Newton's Laws</span><span class="time">30m</span></div>
+          <div class="preview-task"><span>🧪 Electrochem</span><span class="time">60m</span></div>
+          <div class="preview-task"><span>📐 Calculus practice</span><span class="time">45m</span></div>
+          <div class="preview-task"><span>🔁 Thermo revision</span><span class="time">20m</span></div>
+        </div>
+        <h3 class="preview-title">Wake up. Plan is ready.</h3>
+        <p class="preview-desc">Six tasks for the day, generated from your weak areas and yesterday's progress. Edit any task. Skip what doesn't fit. The plan adapts to you — not the other way around.</p>
+      </article>
+
+      <article class="preview-card">
+        <div class="preview-screen">
+          <div class="preview-screen-head">Prepex · Focus Mode</div>
+          <div class="preview-timer">24:53</div>
+          <div class="preview-path">Chemistry → Electrochem → New learning</div>
+          <div class="preview-check"><span class="mark">✓</span><span>Read NCERT pp 88–94</span></div>
+          <div class="preview-check"><span class="mark">✓</span><span>Watch PW lecture (15 min)</span></div>
+          <div class="preview-check"><span class="mark">→</span><span>Solve 5 examples</span></div>
+          <div class="preview-check todo"><span class="mark">○</span><span>Self-quiz check</span></div>
+        </div>
+        <h3 class="preview-title">One task. One timer. Real work.</h3>
+        <p class="preview-desc">Distraction-free sessions. Milestones tracked. Background switches detected — the timer pauses when you leave Prepex for too long. Your focus time is honestly measured.</p>
+      </article>
+
+      <article class="preview-card">
+        <div class="preview-screen">
+          <div class="preview-screen-head">Prepex · Weekly Wins</div>
+          <div class="preview-greet">Your week, Arjun.</div>
+          <div class="preview-sub">May 12 — 18, 2026</div>
+          <div class="preview-wins-num">14</div>
+          <div class="preview-wins-label">Day streak</div>
+          <div class="preview-wins-body">27 tasks done · 19h focused · 3% ahead of timeline</div>
+          <div class="preview-wins-badge">STRONG WEEK ↗</div>
+        </div>
+        <h3 class="preview-title">Every Friday. Every win.</h3>
+        <p class="preview-desc">Auto-generated celebration card every Friday evening. Streak days, focus hours, topics done. Beautiful enough to share. Honest enough to trust.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section class="section dark" id="personas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Who It's For</span>
+      <h2>Three kinds of aspirants. Same execution problem.</h2>
+      <p class="lede">Whichever path you're on, Prepex meets you where you are.</p>
+    </div>
+    <div class="personas reveal-stagger">
+      <article class="persona-card">
+        <span class="persona-tag">The first-timer</span>
+        <h3 class="persona-title">Class 11 or 12. Just starting.</h3>
+        <p class="persona-quote">Everyone has advice. Nobody has a plan that fits me. I don't even know where to begin.</p>
+        <div class="persona-solve">
+          <strong>What Prepex gives you</strong>
+          A daily plan, before you've made one wrong move. The plan grows with you across two years.
+        </div>
+      </article>
+      <article class="persona-card">
+        <span class="persona-tag">The dropper</span>
+        <h3 class="persona-title">Took the year. Every day matters.</h3>
+        <p class="persona-quote">I'm not in school anymore. My hours have no shape. Some days I do 10 hours. Some days I don't open a book.</p>
+        <div class="persona-solve">
+          <strong>What Prepex gives you</strong>
+          Structure when your hours have no shape. Bad Day Protocol when one day off becomes three.
+        </div>
+      </article>
+      <article class="persona-card">
+        <span class="persona-tag">The last-mile</span>
+        <h3 class="persona-title">JEE in 90 days or less.</h3>
+        <p class="persona-quote">I need revision, not new chapters. But every app wants me to start from Mechanics again. I don't have time.</p>
+        <div class="persona-solve">
+          <strong>What Prepex gives you</strong>
+          Spaced revision plus mistake patterns from your real mocks. No rebuilding from scratch.
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section" id="timeline">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Building in Public</span>
+      <h2>Launching in 13 weeks.</h2>
+      <p class="lede">We're building Prepex in the open. Here's where we are, and where we're going.</p>
+    </div>
+    <div class="timeline-wrap reveal">
+      <div class="timeline-countdown"><span class="num">13</span> weeks · ~91 days</div>
+      <div class="timeline-sub">to public launch · August 2026</div>
+
+      <div class="timeline">
+        <div class="timeline-item done">
+          <div class="timeline-marker">✓</div>
+          <div class="timeline-content">
+            <div class="timeline-tag">Done</div>
+            <div class="timeline-title">Brand identity locked</div>
+            <div class="timeline-desc">Colors, voice, design system — everything that makes Prepex feel like Prepex.</div>
+          </div>
+        </div>
+        <div class="timeline-item done">
+          <div class="timeline-marker">✓</div>
+          <div class="timeline-content">
+            <div class="timeline-tag">Done</div>
+            <div class="timeline-title">PRD complete</div>
+            <div class="timeline-desc">250+ pages. Every screen, every edge case, every word of in-app copy specified before a line of code is written.</div>
+          </div>
+        </div>
+        <div class="timeline-item done">
+          <div class="timeline-marker">✓</div>
+          <div class="timeline-content">
+            <div class="timeline-tag">Done</div>
+            <div class="timeline-title">Dev partner signed</div>
+            <div class="timeline-desc">TechInfini is building the MVP with us. Two engineers full-time on Prepex.</div>
+          </div>
+        </div>
+        <div class="timeline-item now">
+          <div class="timeline-marker">●</div>
+          <div class="timeline-content">
+            <div class="timeline-tag">Now · Weeks 1–6</div>
+            <div class="timeline-title">MVP build + recruiting beta members</div>
+            <div class="timeline-desc">Core features under construction. Goal: 1,000 beta members in the WhatsApp group before launch.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">○</div>
+          <div class="timeline-content">
+            <div class="timeline-tag">Week 7</div>
+            <div class="timeline-title">Alpha test · First 100 members</div>
+            <div class="timeline-desc">Founding 100 get early access. They shape what the product becomes through direct feedback.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">○</div>
+          <div class="timeline-content">
+            <div class="timeline-tag">Week 10</div>
+            <div class="timeline-title">Closed beta · Feedback round</div>
+            <div class="timeline-desc">All 1,000 waitlist members in. Two weeks of intense use and iteration before public launch.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker">🚀</div>
+          <div class="timeline-content">
+            <div class="timeline-tag">Week 13 · Launch</div>
+            <div class="timeline-title">Public launch · Free for all aspirants</div>
+            <div class="timeline-desc">Open to every JEE aspirant in India. No paywall on the student app. Ever.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-stat"><span class="joined">100</span> joined <span class="goal">· Goal: 1,000 beta members</span></div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section dark" id="community">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">The Founding 100</span>
+      <h2>Inside the WhatsApp community.</h2>
+      <p class="lede">You're not just on a waitlist. You're joining a small group with real mentors, live doubt-solving sessions, and the resources we wish we'd had during our own JEE prep.</p>
+    </div>
+
+    <div class="community-grid reveal-stagger">
+      <article class="mentor-card">
+        <div class="mentor-avatar">A</div>
+        <div class="mentor-body">
+          <div class="mentor-name">Aditya</div>
+          <div class="mentor-bg">IIT Madras</div>
+          <div class="mentor-role">Mentor & doubt solver</div>
+          <p class="mentor-desc">An IITian from IIT Madras, active in the group every day. Answers doubts, shares study strategy, and gives the kind of 'I've been there' guidance you can't get from a textbook.</p>
+        </div>
+      </article>
+      <article class="mentor-card">
+        <div class="mentor-avatar">S</div>
+        <div class="mentor-body">
+          <div class="mentor-name">Saad</div>
+          <div class="mentor-bg">IIIT Nagpur</div>
+          <div class="mentor-role">Live sessions · Doubt clearing</div>
+          <p class="mentor-desc">From IIIT Nagpur. Hosts live sessions on Google Meet — clearing concept doubts, sharing strategy, and walking through his real JEE experience (the stuff nobody tells you).</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="benefit-grid reveal-stagger">
+      <article class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <h3 class="benefit-title">Essential JEE resources</h3>
+        <p class="benefit-desc">Curated notes, formula sheets, mock test plans, mind maps, and reference material we share inside the group. Less time hunting, more time studying.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 class="benefit-title">Demo within 2 weeks</h3>
+        <p class="benefit-desc">Founding 100 members get an early demo of Prepex within 2 weeks of joining. Start using the app before the public launch.</p>
+      </article>
+    </div>
+
+    <a href="https://chat.whatsapp.com/JDFITTV6kk6BZd2ZWLnVQP" target="_blank" rel="noopener" class="whatsapp-cta reveal">
+      <div class="whatsapp-cta-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.101-.473-.15-.673.15-.2.301-.771.967-.944 1.165-.175.2-.349.225-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.485.713.3 1.27.48 1.704.629.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.225-.57-.376m-5.446 7.443h-.016a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+      </div>
+      <div class="whatsapp-cta-content">
+        <div class="whatsapp-cta-title">Be a Prepex Founding 100</div>
+        <div class="whatsapp-cta-sub">Use Prepex before the public launch — join the WhatsApp community now</div>
+      </div>
+      <span class="whatsapp-cta-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section" id="story">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">The Story</span>
+      <h2>Built by someone who's been through it.</h2>
+    </div>
+    <div class="story reveal">
+      <h3 class="story-greet">Hi, I'm Ishwar. <span class="accent">I'm 17.</span></h3>
+      <p>I was preparing for JEE myself — the late nights, the doubt, the mocks that punch you in the gut. A few months in, I <strong>dropped my own JEE prep to build Prepex full-time</strong>.</p>
+      <p>Here's what I learned: the problem isn't lack of content. India has more JEE content than any country in the world. The problem is <strong>execution</strong>. The plan you make on Monday morning. The mock you didn't analyze. The topic you forgot. The day you couldn't get out of bed.</p>
+      <p>Prepex is what I wish existed when I started. An execution layer that respects you as a human, not just an exam machine.</p>
+      <p>We're a team of two — Saurabh and I. Building this from scratch, in public, for the next generation of JEE aspirants. Real updates land in the WhatsApp group every week.</p>
+      <div class="story-credit">
+        <div class="story-credit-avatar">I</div>
+        <div>
+          <div class="story-credit-name">Ishwar Birla</div>
+          <div class="story-credit-role">Co-founder, Prepex</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section dark" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Questions</span>
+      <h2>Things you might be wondering.</h2>
+    </div>
+    <div class="faq reveal-stagger">
+      <div class="faq-item">
+        <button class="faq-q">When does Prepex launch?<span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><p>We're building the MVP now. Target launch: ~13 weeks from today (August 2026). Join the waitlist — or the WhatsApp beta group — to get early access. Founding 100 members get permanent badges and shape the product through feedback.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How much will Prepex cost?<span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><p>Free at launch. The MVP launches completely free for all aspirants. An optional parent dashboard (~₹199/month) comes later, but the core student app stays free — forever.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's actually in the WhatsApp group?<span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><p>Two real mentors (Aditya from IIT Madras, Saad from IIIT Nagpur), live doubt sessions on Google Meet, curated JEE resources, weekly build updates from the founders, and an early product demo within 2 weeks of joining. The Founding 100 also get a permanent badge inside Prepex once it launches.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is this another generic study planner?<span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><p>No. There are 10+ JEE planners already. Prepex is different in two ways: (1) every plan adapts to how you actually executed yesterday — not just what you intended; (2) we treat you as a human with bad days, not an exam machine. Emotional accountability is the core, not an afterthought.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Does this work alongside PW, Allen, FIITJEE?<span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><p>Yes. Prepex sits on top of your existing content. You still watch PW lectures, attend Allen classes, use FIITJEE material. Prepex tells you what to do with all of it — when to revise, what to practice, what's slipping. We're an execution layer, not a content platform.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Will my data be safe?<span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><p>Yes. We follow India's DPDP Act 2023 strictly. Mock scores are encrypted. Emotional check-ins stay private — your partner and parent never see raw data. You can delete your account anytime; your data is fully removed within 30 days.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">I'm a JEE dropper. Is this for me?<span class="faq-q-icon">+</span></button>
+        <div class="faq-a"><p>Especially for you. Droppers have the highest emotional load and the deepest need for execution discipline. The Bad Day Protocol, accountability partner, and burnout detection were built with droppers in mind first.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="waitlist">
+  <div class="container">
+    <div class="final-cta-card reveal">
+      <span class="eyebrow dot">Join the Waitlist</span>
+      <h2>Ready to actually execute?</h2>
+      <p class="lede">Join <strong style="color: var(--text);">100</strong> JEE aspirants already on the waitlist. Free. No spam. Real updates only.</p>
+      <div class="tally-wrap">
+        <iframe
+          data-tally-src="https://tally.so/embed/A78bZB?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+          loading="lazy"
+          width="100%"
+          height="220"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="Prepex waitlist"></iframe>
+      </div>
+      <a href="https://chat.whatsapp.com/JDFITTV6kk6BZd2ZWLnVQP" target="_blank" rel="noopener" class="whatsapp-cta" style="margin-top:20px; text-align:left;">
+        <div class="whatsapp-cta-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.101-.473-.15-.673.15-.2.301-.771.967-.944 1.165-.175.2-.349.225-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.485.713.3 1.27.48 1.704.629.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.225-.57-.376m-5.446 7.443h-.016a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+        </div>
+        <div class="whatsapp-cta-content">
+          <div class="whatsapp-cta-title">Or join the Founding 100 directly</div>
+          <div class="whatsapp-cta-sub">Skip the email — join our WhatsApp community now</div>
+        </div>
+        <span class="whatsapp-cta-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="nav-brand-mark">P</span>
+          <span>prepex</span>
+        </div>
+        <div class="footer-tag">PLAN · EXECUTE · SURVIVE · WIN</div>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/prepex.io?igsh=MTE4NGZsOXd3aDdtcw==" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ishwar-birla-949123392?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" class="footer-social" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://chat.whatsapp.com/JDFITTV6kk6BZd2ZWLnVQP" target="_blank" rel="noopener" class="footer-social" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.101-.473-.15-.673.15-.2.301-.771.967-.944 1.165-.175.2-.349.225-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.485.713.3 1.27.48 1.704.629.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.225-.57-.376m-5.446 7.443h-.016a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+        </a>
+        <a href="mailto:hello@prepex.io" class="footer-social" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Prepex. Built with care in India.</div>
+      <div class="footer-links">
+        <a href="mailto:hello@prepex.io">hello@prepex.io</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Tally embed script -->
+<script async src="https://tally.so/widgets/embed.js"></script>
+
+<script>
+  // ============================================================
+  // NAV scroll state + mobile burger
+  // ============================================================
+  const navWrap = document.getElementById('navWrap');
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  window.addEventListener('scroll', () => {
+    navWrap.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+  burger?.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    navLinks.classList.remove('open');
+  }));
+
+  // ============================================================
+  // SCROLL REVEAL
+  // ============================================================
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObs.observe(el));
+
+  // ============================================================
+  // STAT COUNT-UP
+  // ============================================================
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const isFloat = target % 1 !== 0;
+      const duration = 1400;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const v = target * eased;
+        el.innerHTML = (isFloat ? v.toFixed(1) : Math.floor(v)) + '<span class="suffix">' + suffix + '</span>';
+        if (t < 1) requestAnimationFrame(tick);
+        else el.innerHTML = (isFloat ? target.toFixed(1) : target) + '<span class="suffix">' + suffix + '</span>';
+      };
+      requestAnimationFrame(tick);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+  // ============================================================
+  // FAQ ACCORDION
+  // ============================================================
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    q.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // ============================================================
+  // PROGRESS BAR
+  // ============================================================
+  const progressFill = document.querySelector('.progress-fill');
+  if (progressFill){
+    const pObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          progressFill.style.width = '10%';
+          pObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    pObs.observe(progressFill.parentElement);
+  }
+
+  // ============================================================
+  // FEATURE PILL FILTER (visual only)
+  // ============================================================
+  document.querySelectorAll('.feature-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.feature-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // ============================================================
+  // CURSOR-FOLLOWING BLUE GLOW (desktop only)
+  // ============================================================
+  const cursorGlow = document.getElementById('cursorGlow');
+  if (window.matchMedia('(hover: hover)').matches){
+    let rx = window.innerWidth/2, ry = window.innerHeight/2, tx = rx, ty = ry;
+    document.addEventListener('mousemove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      cursorGlow.style.opacity = '1';
+    });
+    const loop = () => {
+      rx += (tx - rx) * 0.08;
+      ry += (ty - ry) * 0.08;
+      cursorGlow.style.left = rx + 'px';
+      cursorGlow.style.top = ry + 'px';
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  // ============================================================
+  // PHONE TILT FROM MOUSE
+  // ============================================================
+  const phone = document.getElementById('heroPhone');
+  if (phone && window.matchMedia('(hover: hover)').matches){
+    const visual = phone.parentElement;
+    visual.addEventListener('mousemove', (ev) => {
+      const r = visual.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width - 0.5;
+      const y = (ev.clientY - r.top) / r.height - 0.5;
+      phone.style.transform = `rotateX(${-y * 12}deg) rotateY(${x * 16 - 4}deg)`;
+    });
+    visual.addEventListener('mouseleave', () => {
+      phone.style.transform = 'rotateY(-8deg) rotateX(5deg)';
+    });
+  }
+
+  // ============================================================
+  // MAGNETIC BUTTONS — subtle pull toward cursor
+  // ============================================================
+  document.querySelectorAll('.btn, .nav-cta, .whatsapp-cta').forEach(btn => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - (r.left + r.width/2);
+      const y = e.clientY - (r.top + r.height/2);
+      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+</script>
+
+</body>
+</html>
